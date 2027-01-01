@@ -899,10 +899,14 @@ client.on(Events.MessageCreate, async message => {
   const content = message.content;
   const guildId = message.guild.id;
 
+  const kujiDisabledGuildId = '1566129387001217226';　//めんさば
   
   // おみくじ機能
   if (content.trim() === '/ik-kuji') { //20270101
-
+// 指定サーバーでは使用不可
+  if (guildId === kujiDisabledGuildId) {
+    return;
+  }
     const kujiResults = [
       {
         name: '大吉',
