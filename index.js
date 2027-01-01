@@ -172,10 +172,11 @@ new SlashCommandBuilder()
     .setName('ik-reset')
     .setDescription('このサーバーのBOT状態をリセットします'),
 
-
+/*
 new SlashCommandBuilder()
     .setName('ik-kuji')
     .setDescription('おみくじがひけます'),
+*/
 
   ].map(cmd => cmd.toJSON());
 const CONFIG_PATH = path.join(__dirname, 'config.json');
