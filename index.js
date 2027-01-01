@@ -886,11 +886,75 @@ case 'ik-reset': {
   }
 });
 
+
 // メッセージ処理
 client.on(Events.MessageCreate, async message => {
   if (message.author.bot) return;
   const content = message.content;
   const guildId = message.guild.id;
+
+  
+  // おみくじ機能
+  if (content.trim() === '/ik-kuji') { //20270101
+
+    const kujiResults = [
+      {
+        name: '大吉',
+        emoji: '🌸',
+        description: 'まあなかなかやりますわねｗ褒めて差し上げますわｗ'
+      },
+      {
+        name: '中吉',
+        emoji: '✨',
+        description: 'ぼちぼちですわね！ｗよくでる運勢ですわねｗｗ'
+      },
+      {
+        name: '小吉',
+        emoji: '🍀',
+        description: 'なんともコメントしにくいですわｗ'
+      },
+      {
+        name: '吉',
+        emoji: '🎋',
+        description: '普通、ですわねｗ微妙ともいいますわｗ'
+      },
+      {
+        name: '末吉',
+        emoji: '🌱',
+        description: 'あなたごときの運勢なんて所詮この程度ですわねｗ'
+      },
+      {
+        name: '凶',
+        emoji: '💀',
+        description: '残念でしたわねｗｗ可哀そうにｗｗ'
+      },
+      {
+        name: '大凶',
+        emoji: '☠️',
+        description: '同情しますわｗ終わりですわね！ｗ'
+      }
+    ];
+
+    // ランダム抽選
+    const result = kujiResults[
+      Math.floor(Math.random() * kujiResults.length)
+    ];
+
+    // 元のコマンドメッセージに返信
+    await message.reply({
+      content:
+        ` **${message.member?.displayName || message.author.username} のおみくじ結果** \n\n` +
+        `## ${result.emoji} ${result.name} ${result.emoji}\n` +
+        `${result.description}\n\n` +
+        `━━━━━━━━━━━━━━━━━━\n` +
+        `運勢リセマラしたい場合は /ik-kuji と入力してくださいませｗあんま意味ないですわよｗ`,
+      allowedMentions: {
+        repliedUser: false
+      }
+    });
+
+    return;
+  }
 
   //if (!speakUserName[guildId]) speakUserName[guildId] = false; // 07.24
 if (speakUserName[guildId] === undefined) {
