@@ -171,13 +171,13 @@ const ikCommands = [
 new SlashCommandBuilder()
     .setName('ik-reset')
     .setDescription('このサーバーのBOT状態をリセットします'),
-].map(cmd => cmd.toJSON());
+
 
 new SlashCommandBuilder()
     .setName('ik-kuji')
     .setDescription('おみくじがひけます'),
-].map(cmd => cmd.toJSON());
 
+  ].map(cmd => cmd.toJSON());
 const CONFIG_PATH = path.join(__dirname, 'config.json');
 
 // 設定ファイルを読み込む 08.27
