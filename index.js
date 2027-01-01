@@ -173,6 +173,11 @@ new SlashCommandBuilder()
     .setDescription('このサーバーのBOT状態をリセットします'),
 ].map(cmd => cmd.toJSON());
 
+new SlashCommandBuilder()
+    .setName('ik-kuji')
+    .setDescription('おみくじがひけます'),
+].map(cmd => cmd.toJSON());
+
 const CONFIG_PATH = path.join(__dirname, 'config.json');
 
 // 設定ファイルを読み込む 08.27
@@ -944,10 +949,10 @@ client.on(Events.MessageCreate, async message => {
     await message.reply({
       content:
         ` **${message.member?.displayName || message.author.username} のおみくじ結果** \n\n` +
-        `## ${result.emoji} ${result.name} ${result.emoji}\n` +
-        `${result.description}\n\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
-        `運勢リセマラしたい場合は /ik-kuji と入力してくださいませｗあんま意味ないですわよｗ`,
+        `## ${result.emoji} ${result.name} ${result.emoji}\n` +
+        `${result.description}\n` +
+        `━━━━━━━━━━━━━━━━━━\n`,
       allowedMentions: {
         repliedUser: false
       }
